@@ -12,8 +12,12 @@ Empirical AI-assisted systems & agent orchestration. I route work across models 
 
 | Repo | What It Solves | Stack |
 | --- | --- | --- |
-| [cowork-router](https://github.com/notrlck/cowork-router) | Routes tasks between fast, low-cost executors and deep-reasoning planners with session hygiene, escalation rules, and safety guardrails. | Markdown, agent policy templates, CLI workflows |
-| [pulse-guardrail](https://github.com/notrlck/pulse-guardrail) | Separates harmless noise (`HOLD`) from real performance regressions (`FAIL`) using configurable latency and throughput thresholds. | Python 3 (stdlib only), JSON config, CI-ready exit codes |
+| [pulse-guardrail](https://github.com/notrlck/pulse-guardrail) | Separates harmless noise (`HOLD`) from real performance regressions (`FAIL`) using configurable latency and throughput thresholds. | Python 3 (stdlib only), JSON config, GitHub Actions |
+| [prompt-eval-mini](https://github.com/notrlck/prompt-eval-mini) | Versioned prompt and model regression suite with deterministic JSON key/type, forbidden-string, and length-budget checks. | Python 3 (stdlib only), JSONL, GitHub Actions |
+| [git-pii-guard](https://github.com/notrlck/git-pii-guard) | Pre-push privacy and local-path scrubber for staged diffs or directory trees, catching drive paths, emails, PDB paths, and API tokens. | Python 3 (stdlib only), Git hooks, unittest, GitHub Actions |
+| [harness-bench](https://github.com/notrlck/harness-bench) | Clean-room side-by-side coding-agent benchmark reporting pass rate, latency, token usage, and retries per task across tiers. | Python 3 (stdlib only), JSON/JSONL, GitHub Actions |
+
+**Archived / reference pattern:** [cowork-router](https://github.com/notrlck/cowork-router) is retained as an architectural reference artifact for routing and caching boundaries; modern agent harnesses (such as T3 Code) now subsume manual handoff documents.
 
 ## Engineering Principles
 
@@ -23,5 +27,8 @@ Empirical AI-assisted systems & agent orchestration. I route work across models 
 
 ## Repository Guide
 
-- **[cowork-router](https://github.com/notrlck/cowork-router)** — Architecture overview, routing decision matrix, reusable agent policy template, and handoff template.
-- **[pulse-guardrail](https://github.com/notrlck/pulse-guardrail)** — Example thresholds, a zero-dependency Python check harness, and sample gate reports.
+- **[pulse-guardrail](https://github.com/notrlck/pulse-guardrail)** — Example thresholds, a zero-dependency Python check harness, sample gate reports, and JSON/Markdown report output.
+- **[prompt-eval-mini](https://github.com/notrlck/prompt-eval-mini)** — Deterministic prompt regression suite with baseline/candidate outputs and a stdlib-only evaluator.
+- **[git-pii-guard](https://github.com/notrlck/git-pii-guard)** — Privacy and token scanner for staged diffs or paths, plus a pre-commit hook wrapper and unit tests.
+- **[harness-bench](https://github.com/notrlck/harness-bench)** — Six clean-room coding tasks and a stdlib-only summarizer for comparing agent tiers.
+- **[cowork-router](https://github.com/notrlck/cowork-router)** *(archived reference pattern)* — Architecture overview, routing decision matrix, reusable agent policy template, and handoff template.
